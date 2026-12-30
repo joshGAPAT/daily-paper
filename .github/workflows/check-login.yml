@@ -1,0 +1,25 @@
+name: Check the Instapaper login
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/check-login.yml"]
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ask Instapaper whether the login works
+        env:
+          EMAIL: ${{ secrets.INSTAPAPER_EMAIL }}
+          PASSWORD: ${{ secrets.INSTAPAPER_PASSWORD }}
+        run: |
+          python3 - <<'PY'
+          import base64, os, sys, urllib.request, urllib.error
+          # surrounding spaces or a line break are easy to paste by accident
+          token = base64.b64encode(f"{os.environ['EMAIL'].strip()}:{os.environ['PASSWORD'].strip()}".encode()).decode()
+          req = urllib.request.Request("https://www.instapaper.com/api/authenticate", method="POST", headers={"Authorization": "Basic " + token})
+          try:
+              print("Instapaper says the login works:", urllib.request.urlopen(req, timeout=30).status)
+          except urllib.error.HTTPError as e:
+              sys.exit(f"Instapaper answered {e.code}" + (" (wrong email or password)" if e.code in (401, 403) else ""))
+          PY
