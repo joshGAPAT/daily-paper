@@ -20,15 +20,16 @@ def save(url,title):
         except OSError as x: print(f"Instapaper did not answer ({type(x).__name__}) for: {title}")
         time.sleep(wait)
     return False
+if len(sys.argv)>2: sys.exit(0 if save(sys.argv[1],sys.argv[2]) else 1)   # one article: send.py URL TITLE
 ed=load(); key=sorted(ed)[-1]; e=ed[key]; tag=f'{key}-r{e.get("rev",1)}'; url=f"{BASE}/{key}.html"+(f'?v={e["rev"]}' if e.get("rev",1)>1 else "")
 for _ in range(40):
     s,b=get(url+("&" if "?" in url else "?")+f"t={int(time.time())}")
     if s==200 and tag.encode() in b: break
     time.sleep(15)
 else: sys.exit("the new edition never came online, so nothing was sent")
-page=b.decode(); missing=[u for u in re.findall(r'<img src="([^"]+)"',page) if get(u)[0]!=200]
+page=b.decode(); missing=[u for u in [f"{BASE}/{key}.kepub.epub"]+re.findall(r'<img src="([^"]+)"',page) if get(u)[0]!=200]
 if missing: sys.exit(f"pictures not online yet: {missing}")
 title=re.search(r"<title>(.*?)</title>",page)[1]
-ok=[save(r["url"],r["title"]) for r in e["full_reads"]] if not os.environ.get("PAPER_ONLY") else []
+ok=[save(r["url"],r["title"]) for r in e["full_reads"]] if e.get("rev",1)==1 else []   # a corrected paper doesn't resend them
 if not save(url,title): sys.exit("the paper could not be saved to Instapaper")   # last, so it sits on top of the list
 print(f"{title} is on its way, with {sum(ok)} of {len(ok)} full articles")

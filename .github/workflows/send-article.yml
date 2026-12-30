@@ -1,0 +1,18 @@
+name: Send one article
+on:
+  workflow_dispatch:
+    inputs:
+      url: { description: Address of a free article, required: true }
+      title: { description: Its title, required: true }
+permissions: { contents: read }
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          INSTAPAPER_EMAIL: ${{ secrets.INSTAPAPER_EMAIL }}
+          INSTAPAPER_PASSWORD: ${{ secrets.INSTAPAPER_PASSWORD }}
+          URL: ${{ inputs.url }}
+          TITLE: ${{ inputs.title }}
+        run: python3 make/send.py "$URL" "$TITLE"

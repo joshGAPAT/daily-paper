@@ -7,7 +7,7 @@
 """
 import argparse, datetime as dt, glob, html, io, json, os, re, sys, urllib.parse, urllib.request
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE); ROOT=os.path.dirname(HERE)
-import styles; from art import ART
+import styles; from art import ART; import book
 BASE=os.environ.get("BASE_URL","https://joshgapat.github.io/daily-paper").rstrip("/")
 KEEP=7
 TAGS=re.compile(r"</?(em|strong|a|br)(\s+href=\"https://[^\"]+\")?\s*/?>")
@@ -34,6 +34,9 @@ def check(key,e,others):
     if len(f["headline"])>62: say("front headline is over 62 characters")
     if len(plain(f["deck"]))>135: say("front deck is over 135 characters")
     if len(f["teasers"])!=4: say("the front page needs exactly 4 teasers")
+    n=len(stories(e))
+    for w,x in [("front",f)]+[("teaser",t) for t in f["teasers"]]:
+        if not 1<=x.get("story",0)<=n: say(f"{w} needs 'story', the number of the story it opens (1 to {n})")
     if len(f["callouts"])!=3: say("the front page needs exactly 3 callouts")
     if len(f["bubble"].split("|"))>3 or max(map(len,f["bubble"].split("|")))>18: say("bubble: at most 3 lines of 18 characters, split with |")
     if any(len(l)>14 for c in f["callouts"] for l in c.split("|")): say("callouts: at most 14 characters a line, split with |")
@@ -74,6 +77,9 @@ def photo(p,path):
         return f'Photo: {html.escape(who)}, {l}, <a href="{html.escape(ii["descriptionurl"])}">Wikimedia Commons</a>, resized'
     except Exception as x: print(f"  photo skipped ({type(x).__name__}: {x}): {p['commons']}"); return None
 
+def origin(s):
+    """'Read more at X' and 'The study in X' become plain X"""
+    return re.sub(r"^(Read more at|Patch notes at|Deal tracker at)\s+(the\s+)?","",s["source"]["name"])
 def build(key,e,out,studio,photos=True):
     d=dt.date.fromisoformat(key); rev=e.get("rev",1); style=e.get("style") or styles.for_day(d)
     n=d.day; suf="th" if 10<=n%100<=20 else {1:"st",2:"nd",3:"rd"}.get(n%10,"th"); long=f"{d:%A}, {d:%B} {n}"; f=e["front"]; mins=minutes(e)
@@ -81,10 +87,10 @@ def build(key,e,out,studio,photos=True):
     c=dict(day=f"{d:%A}",date=f"{d:%B} {n}, {d.year}",date_long=f"The {n}{suf} of {d:%B}, {d.year}",mins=mins,head=f["headline"],deck=f["deck"],art=f["art"],bubble=f["bubble"],figure=f["figure"],callouts=f["callouts"],t=f["teasers"])
     img=os.path.join(out,"img"); os.makedirs(img,exist_ok=True); squeezed=[]
     name=lambda x:f"{key}-r{rev}-{x}.jpg"; src=lambda x:f"{BASE}/img/{name(x)}"
-    squeezed+=studio.shoot(styles.front(style,c),os.path.join(img,name("front")),styles.H)
-    b=[f'<p><img src="{src("front")}" width="1072" height="1448" alt="{html.escape(f"{long}. {f["headline"]}",quote=True)}"></p>']
+    squeezed+=studio.shoot(styles.front(style,c),os.path.join(img,name("front")),styles.H); front,boxes=studio.png,studio.boxes; banners={}; pics={}
+    b=[f'<p><img src="{src("front")}" width="1072" height="1448" alt="{html.escape(f"{long}. {f["headline"]}",quote=True)}"></p>',f'<p><a href="{BASE}/">Get the version with a front page you can tap</a></p>']
     def ban(s,i):
-        x=f"s{i}"; squeezed.extend(studio.shoot(styles.banner(style,s["title"],s["art"]),os.path.join(img,name(x)),230)); b.append(f'<p><img src="{src(x)}" width="1072" height="230" alt="{html.escape(s["title"])}"></p>')
+        x=f"s{i}"; squeezed.extend(studio.shoot(styles.banner(style,s["title"],s["art"]),os.path.join(img,name(x)),230)); b.append(f'<p><img src="{src(x)}" width="1072" height="230" alt="{html.escape(s["title"])}"></p>'); banners[s["title"]]=open(os.path.join(img,name(x)),"rb").read()
     k=0; i=0
     for sec in e["sections"]:
         i+=1; ban(sec,i)
@@ -92,10 +98,10 @@ def build(key,e,out,studio,photos=True):
             k+=1; b.append(f'<h2>{k}. {s["headline"]}</h2>'); p=s.get("photo")
             if p and photos:
                 cr=photo(p,os.path.join(img,name(f"p{k}")))
-                if cr: b.append(f'<p><img src="{src(f"p{k}")}" alt="{html.escape(p["alt"],quote=True)}"></p><p><em>{html.escape(p["alt"])} {cr}</em></p>')
+                if cr: pics[k]=(open(os.path.join(img,name(f"p{k}")),"rb").read(),cr); b.append(f'<p><img src="{src(f"p{k}")}" alt="{html.escape(p["alt"],quote=True)}"></p><p><em>{html.escape(p["alt"])} {cr}</em></p>')
             b+= [f"<p>{t}</p>" for t in s["body"]]
             if s.get("solid"): b.append(f'<p><em>How solid is this?</em> {s["solid"]}</p>')
-            b.append(f'<p><a href="{html.escape(s["source"]["url"],quote=True)}">{html.escape(s["source"]["name"])}</a></p>')
+            b.append(f'<p><em>From {html.escape(origin(s))}</em></p>')
     b.append(f"<p>Which ones did you like? Tell Claude the numbers and tomorrow’s paper will lean that way.</p>")
     for l in e["lessons"]:
         i+=1; ban(l,i); b.append(f'<h2>{l["headline"]}</h2>')
@@ -104,6 +110,8 @@ def build(key,e,out,studio,photos=True):
             elif "list" in t: b.append("<ul>"+"".join(f"<li>{x}</li>" for x in t["list"])+"</ul>")
             elif "steps" in t: b.append("<ol>"+"".join(f"<li>{x}</li>" for x in t["steps"])+"</ol>")
             elif "box" in t: b.append(f'<blockquote><p>{t["box"]}</p></blockquote>')
+    b.append("<h2>Where these stories came from</h2><ol>"+"".join(f'<li><a href="{html.escape(s["source"]["url"],quote=True)}">{html.escape(origin(s))}</a></li>' for s in stories(e))+"</ol>")
+    book.make(os.path.join(out,f"{key}.kepub.epub"),key,rev,c["day"],c["date"],style,e,io.BytesIO(front),boxes,banners,pics,origin)
     page=f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>{long}</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="edition" content="{key}-r{rev}"><meta property="og:title" content="{long}"><meta property="og:image" content="{src("front")}"><meta name="description" content="{html.escape(plain(f["deck"]),quote=True)}">
 <style>body{{max-width:38rem;margin:0 auto;padding:1rem;font:1.15rem/1.6 Georgia,serif;color:#111;background:#fff}}img{{max-width:100%;height:auto;display:block}}h1,h2{{line-height:1.2}}</style></head>
@@ -123,5 +131,7 @@ def main():
     from render import Studio
     os.makedirs(a.out,exist_ok=True)
     with Studio() as s: names={k:build(k,ed[k],a.out,s,not a.no_photos) for k in keys}
-    open(os.path.join(a.out,"index.html"),"w",encoding="utf-8").write('<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Daily paper</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><style>body{max-width:38rem;margin:2rem auto;padding:0 1rem;font:1.15rem/1.8 Georgia,serif}</style><h1>Daily paper</h1><ul>'+"".join(f'<li><a href="{k}.html">{v}</a></li>' for k,v in reversed(names.items()))+"</ul></html>")
+    last=keys[-1]; pic=lambda k:f'img/{k}-r{ed[k].get("rev",1)}-front.jpg'
+    open(os.path.join(a.out,"index.html"),"w",encoding="utf-8").write('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Daily paper</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><style>body{margin:0 auto;padding:12px;max-width:640px;font:22px/1.4 Georgia,serif;color:#111;background:#fff;text-align:center}img{width:100%;height:auto;border:0;display:block}a{color:#111}.get{display:block;border:4px solid #111;padding:16px;margin:0 0 14px;font-size:28px;font-weight:bold;text-decoration:none}.old a{display:block;padding:14px;border-top:1px solid #888;text-decoration:none}</style></head><body>'
+      +f'<a class="get" href="{last}.kepub.epub">Download {names[last]}</a><a href="{last}.kepub.epub"><img src="{pic(last)}" alt="Front page for {names[last]}"></a><div class="old">'+"".join(f'<a href="{k}.kepub.epub">{names[k]}</a>' for k in reversed(keys[:-1]))+"</div></body></html>")
 if __name__=="__main__": main()
