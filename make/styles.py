@@ -301,6 +301,11 @@ def b_tarot(t,a):
     return svg(1072,230,f'<rect width="1072" height="230" rx="24" fill="{NV}"/><rect x="12" y="12" width="1048" height="206" rx="18" fill="none" stroke="{GO}" stroke-width="6"/>'+"".join(_star(x,y,s,GO) for x,y,s in((60,54,14),(700,58,18),(640,186,12),(80,186,10),(1022,56,14),(1020,180,12)))+_sunrays(880,115,72,100,28,GO)+f'<circle cx="880" cy="115" r="72" fill="{IV}" stroke="{GO}" stroke-width="5"/><g transform="{place(880,115,.34)}">{outlined(a,"#b3202c",NV,5)}</g><text x="380" y="{115+size(t,96,620,.74)*.34:.0f}" text-anchor="middle" font-family="Cinzel Decorative" font-weight="900" font-size="{size(t,96,620,.74):.0f}" fill="{GO}">{t}</text>')
 
 STYLES=["pixel","medieval","card","retro","zine","comic","desktop","journal","psych","blueprint","arcade","tarot"]
+FAVORITES=["card","desktop"]                       # these two take two days out of three
+OTHERS=[x for x in STYLES if x not in FAVORITES]   # the rest share the third day
+def for_day(d):
+    n=d.toordinal()-739981                          # counts from December 31, 2026
+    return FAVORITES[n%3] if n%3<2 else OTHERS[(n//3)%len(OTHERS)]
 LABEL=dict(pixel="Pixel art",medieval="Medieval",card="Trading card",retro="Retro",zine="Punk zine",comic="Comic book",desktop="Old desktop",journal="Field journal",psych="Psychedelic poster",blueprint="Blueprint",arcade="Arcade carpet",tarot="Tarot")
 def front(style,c): return globals()[style](c)
 def banner(style,t,a): return globals()["b_"+style](t,a)

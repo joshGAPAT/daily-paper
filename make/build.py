@@ -75,7 +75,7 @@ def photo(p,path):
     except Exception as x: print(f"  photo skipped ({type(x).__name__}: {x}): {p['commons']}"); return None
 
 def build(key,e,out,studio,photos=True):
-    d=dt.date.fromisoformat(key); rev=e.get("rev",1); style=e.get("style") or styles.STYLES[d.toordinal()%len(styles.STYLES)]
+    d=dt.date.fromisoformat(key); rev=e.get("rev",1); style=e.get("style") or styles.for_day(d)
     n=d.day; suf="th" if 10<=n%100<=20 else {1:"st",2:"nd",3:"rd"}.get(n%10,"th"); long=f"{d:%A}, {d:%B} {n}"; f=e["front"]; mins=minutes(e)
     esc=lambda t:t
     c=dict(day=f"{d:%A}",date=f"{d:%B} {n}, {d.year}",date_long=f"The {n}{suf} of {d:%B}, {d.year}",mins=mins,head=f["headline"],deck=f["deck"],art=f["art"],bubble=f["bubble"],figure=f["figure"],callouts=f["callouts"],t=f["teasers"])
