@@ -1,6 +1,5 @@
 """The paper as a Kobo book: a front page you can tap, one page per story, and buttons back."""
 import html, io, os, re, uuid, zipfile
-from PIL import Image
 HERE=os.path.dirname(os.path.abspath(__file__))
 # style: heading font file, size, accent colour used on white paper
 LOOK=dict(pixel=("jersey-10",2.15,"#14245c"),medieval=("im-fell-english",1.7,"#b3121d"),card=("caprasimo",1.5,"#c2410c"),retro=("caprasimo",1.5,"#b83a12"),zine=("special-elite",1.5,"#c8136a"),comic=("bangers",1.9,"#c81e26"),desktop=("vt323",2.1,"#1a2f8f"),journal=("old-standard-tt",1.6,"#7a3416"),psych=("shrikhand",1.45,"#5a1a8c"),blueprint=("chakra-petch",1.5,"#123f86"),arcade=("bangers",1.9,"#c0147a"),tarot=("old-standard-tt",1.6,"#8a6410"))
@@ -40,6 +39,7 @@ def page(title,body): return f'''<?xml version="1.0" encoding="utf-8"?>
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="en" xml:lang="en"><head><title>{html.escape(re.sub("<[^>]+>","",html.unescape(title)))}</title><link rel="stylesheet" type="text/css" href="style.css"/></head><body>{body}</body></html>'''
 def slices(png,boxes):
     """cuts the front page into tiles: the top goes to the lead story, each teaser box to its own story"""
+    from PIL import Image
     im=Image.open(png).convert("RGB"); W,H=im.size; rows=[]
     for i,b in sorted(enumerate(boxes),key=lambda x:(round(x[1]["y"]/60),x[1]["x"])):
         if rows and abs(rows[-1][0][1]["y"]-b["y"])<50: rows[-1].append((i,b))
