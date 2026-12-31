@@ -1,0 +1,493 @@
+{
+ "date": "2026-12-31",
+ "style": null,
+ "rev": 1,
+ "front": {
+  "headline": "The moon may be nudging your bedtime",
+  "deck": "People in Seattle and rural Argentina fell asleep later when the moon’s pull was strongest. So did monkeys shielded from moonlight.",
+  "art": "owl",
+  "story": 1,
+  "bubble": "Who’s keeping|you up?|Look up.",
+  "figure": "Wide awake at the new moon",
+  "callouts": [
+   "Up late|again",
+   "Feels|the pull",
+   "Blames|the moon"
+  ],
+  "teasers": [
+   {
+    "label": "Games",
+    "headline": "Deadlock’s presents close January 12",
+    "story": 13,
+    "art": "gamepad"
+   },
+   {
+    "label": "AI",
+    "headline": "Claude’s maker is sorry about a hidden scan",
+    "story": 4,
+    "art": "robot"
+   },
+   {
+    "label": "Muscle",
+    "headline": "Can you tell how many reps you have left?",
+    "story": 9,
+    "art": "dumbbell"
+   },
+   {
+    "label": "Movies",
+    "headline": "Dracula and Frankenstein go free at midnight",
+    "story": 23,
+    "art": "book"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "topic": "health",
+   "title": "Health",
+   "art": "heart",
+   "stories": [
+    {
+     "headline": "The moon may be nudging your bedtime",
+     "body": [
+      "Researchers led by the University of Washington went through 12,597 nights of sleep from 201 people wearing wrist trackers. About half lived in Seattle and half in rural Toba/Qom communities in Argentina. In both places, people fell asleep later around the times when the combined pull of the moon and sun is strongest, near full moons and new moons.",
+      "The new moon is the clue. It gives almost no light, so moonlight can’t explain those late nights. The link was also stronger in Seattle, where city lights drown the moon out. Captive titi monkeys, shielded from moonlight, showed the same rhythm.",
+      "The shift is modest. In an early version of the paper, bedtimes in the Argentine groups moved by about 19 to 29 minutes over a month. Nobody knows how a body could sense a pull that faint. The team says something that rises and falls along with it, such as Earth’s magnetic field, could be the real cause.",
+      "If you’d like to test yourself, the next new moon is January 7 and the next full moon is January 22."
+     ],
+     "solid": "People and monkeys, tracked for many nights. It shows a pattern and can’t prove the cause, and older studies disagree about whether the moon matters at all.",
+     "source": {
+      "name": "The study in PNAS",
+      "url": "https://doi.org/10.1073/pnas.2612981123"
+     }
+    },
+    {
+     "headline": "Walking beat harder exercise for mood in a big study",
+     "body": [
+      "Researchers followed 16,722 adults in a civil aviation health study in China, average age about 32, to see who went on to have depression or anxiety.",
+      "People who walked 150 to 299 minutes a week had about 47% lower odds of depression and 46% lower odds of anxiety. The same amount of harder exercise went with 32% and 37% lower odds. The harder kind also had a ceiling, and past a certain point more of it went with worse mental health. Walking showed no such turn.",
+      "The low end of that range is a little over 20 minutes a day."
+     ],
+     "solid": "A lot of people, but they reported their own walking and mood, and people who already feel good may walk more. Add walks, and keep your workouts.",
+     "source": {
+      "name": "The study in Comprehensive Psychiatry",
+      "url": "https://doi.org/10.1016/j.comppsych.2026.152763"
+     }
+    },
+    {
+     "headline": "Weight-loss shots didn’t get people moving more",
+     "body": [
+      "It’s easy to assume people get more active as the pounds come off on semaglutide or tirzepatide, the drugs in Wegovy and Zepbound. Their step counters say otherwise.",
+      "Researchers matched 539 adults who started one of the drugs with 950 similar adults who didn’t, then read a year of data from their wearables. The drug group lost about 11 pounds more. Their daily steps barely moved compared with everyone else’s, and neither did their minutes of real exercise.",
+      "The authors’ takeaway is to plan the exercise on purpose, because it doesn’t seem to show up by itself."
+     ],
+     "solid": "Real people and real step counts, but nobody was assigned to a group at random. Anyone taking these drugs should talk to their doctor before changing a dose.",
+     "source": {
+      "name": "The study in JAMA Network Open",
+      "url": "https://doi.org/10.1001/jamanetworkopen.2026.50838"
+     }
+    }
+   ]
+  },
+  {
+   "topic": "ai",
+   "title": "AI",
+   "art": "robot",
+   "stories": [
+    {
+     "headline": "Claude’s maker apologizes for a hidden scan",
+     "body": [
+      "From December 15 to 27, the Claude desktop app ran a hidden fraud check on fewer than 10% of personal accounts, free and paid. An outside user found it. Anthropic has since apologized, switched it off and said it’s deleting the data, except where the law makes it keep some.",
+      "The check collected scrambled device IDs, hardware details, time zone, language, whether you use a VPN, and whether a school or employer manages the computer. Anthropic says it didn’t read chats, documents or typing. The person who found it thinks keyboard and mouse activity was picked up too, which isn’t on the company’s list. The phone apps had similar checks.",
+      "The company says it was fighting people who create fake accounts in bulk and resell them. It promises tighter reviews and more openness about future tests.",
+      "You don’t need to do anything, though updating the app removes the code. It’s also a good day to check what any AI app on your computer is allowed to see. (Claude also makes this paper.)"
+     ],
+     "source": {
+      "name": "The Decoder",
+      "url": "https://the-decoder.com/anthropic-apologizes-for-secretly-collecting-claude-users-device-data-and-says-its-deleting-it/"
+     }
+    },
+    {
+     "headline": "Gemini’s voice mode keeps working after you hang up",
+     "body": [
+      "Google’s free voice mode, Gemini Live, can now take several jobs at once and finish them after you end the call or lock your phone. Try asking for a dinner spot, a drafted invite and a calendar reminder, all in one breath.",
+      "You can also point your camera at a messy closet and have it build a list in Google Sheets, or share your screen and get flights compared in a document.",
+      "It asks before it sends an email or changes a calendar invite. It works on Android and iPhone in more than 70 languages. One catch is that it only remembers unfinished jobs if you turn Memory on."
+     ],
+     "source": {
+      "name": "Android Headlines",
+      "url": "https://www.androidheadlines.com/2026/12/gemini-live-background-tasks-free-android-ios-update.html"
+     }
+    },
+    {
+     "headline": "South Korea says officials can hang up on AI callers",
+     "body": [
+      "AI agents that make phone calls for people have taken off in South Korea. One app, Pickle, had about 1.17 million weekly users by early December, roughly 50 times more than in late October.",
+      "New government rules say public workers may end a call if the AI keeps calling back, hogs the line, insults them or won’t say it’s an AI. Hanging up won’t hurt their performance ratings. If your identity has to be checked, you must call yourself. If someone’s life is in danger, staff have to take the call no matter who’s on the line.",
+      "If you ever use one of these agents, have it say what it is in the first sentence."
+     ],
+     "source": {
+      "name": "The Decoder",
+      "url": "https://the-decoder.com/when-ai-agents-call-south-korea-says-its-ok-to-hang-up/"
+     }
+    },
+    {
+     "headline": "A new image model claims it can survive 100 edits",
+     "body": [
+      "Ask an AI image tool for five small changes in a row and faces or lettering often start to drift. Alibaba says its new model, Qwen-Image-3.5, holds details steady through more than 100 edits. One demo dresses the Mona Lisa in 500 outfits.",
+      "It starts at about 1.2 cents a picture, but it’s only open to developers for now, and nobody outside the company has tested the claim. Until that changes, go back to your original picture for each round and ask for all your changes at once."
+     ],
+     "source": {
+      "name": "The Decoder",
+      "url": "https://the-decoder.com/alibaba-says-qwen-image-3-5-can-preserve-image-details-through-hundreds-of-edits/"
+     }
+    },
+    {
+     "headline": "Bakers are fed up with impossible AI cakes",
+     "body": [
+      "Customers keep showing up with AI pictures of cakes that can’t exist. One in London wanted a cake that glowed from within, and suggested cutting a hole and putting a lit candle inside. A baker in Ohio was asked for a Nutcracker music box cake with lights and about a dozen parts. The budget was $75. He guessed weeks of work and several thousand dollars, and he no longer takes AI designs.",
+      "If you use AI to plan something a person has to build, add a line like this: “Only show what one skilled person could make for $150, and tell me which part is hardest.”"
+     ],
+     "source": {
+      "name": "Digital Trends",
+      "url": "https://digitaltrends.com/computing/ai-generated-cake-designs-frustrate-bakers"
+     }
+    }
+   ]
+  },
+  {
+   "topic": "muscle",
+   "title": "Muscle",
+   "art": "dumbbell",
+   "stories": [
+    {
+     "headline": "Lifters are bad at guessing how many reps are left",
+     "body": [
+      "Plenty of programs tell you to stop with two reps in the tank. A new study asked whether people can really tell.",
+      "Forty-one experienced lifters did bench press sets at 65 to 85% of their max, some easy and some close to the limit, while a device tracked bar speed. After each set they rated it on five scales, including how many reps they had left, without seeing the device’s numbers.",
+      "The ratings went in the right direction but missed by a lot. For most of the scales, the typical error was 38 to 56%, so the same score could mean very different levels of fatigue. Judging how heavy the weight was went best, with a typical miss of about 8% of their max.",
+      "So treat “two reps left” as a rough guess. To sharpen it, take one safe exercise, like a curl or a machine press, all the way to failure every couple of weeks and compare the count with what you predicted."
+     ],
+     "solid": "People, 41 of them, on one exercise. The practice tip at the end is common coaching advice and wasn’t part of the study.",
+     "source": {
+      "name": "The study in Int. J. of Sports Physiology and Performance",
+      "url": "https://doi.org/10.1123/ijspp.2026-0424"
+     }
+    },
+    {
+     "headline": "Want a bigger max? You have to practice heavy",
+     "body": [
+      "Researchers put 201 young adults who didn’t lift into four groups. Two of them did arm curls to failure three times a week for six weeks, one with sets of 8 to 12 reps and one with sets of 20 to 30. The other two didn’t train.",
+      "The heavy group’s one-rep max rose about 1.4 pounds more than that of people who did nothing, and about 2.5 pounds more than the light group’s. The light group didn’t beat doing nothing on that test. Taking an extra max test halfway through didn’t help either.",
+      "If you mostly train with high reps, keep some heavier sets for the lifts you want to be strong in."
+     ],
+     "solid": "People, and a big group for this kind of study. They were beginners doing one exercise for six weeks, and the gains were small.",
+     "source": {
+      "name": "The study in Medicine & Science in Sports & Exercise",
+      "url": "https://doi.org/10.1249/MSS.0000000000004232"
+     }
+    },
+    {
+     "headline": "Ashwagandha might help strength, with a big maybe",
+     "body": [
+      "This herb is in a lot of gym supplements. A new review pooled 17 trials with 860 healthy adults, and on average the people taking it gained more strength and aerobic endurance than the comparison groups. It didn’t clearly help power or how many reps people could do.",
+      "The results were all over the place, though, and the authors call the evidence weak. By their own math, the next trial could easily find nothing. Bigger doses and longer use didn’t change the picture."
+     ],
+     "solid": "Seventeen human trials, but uneven ones. It can cause drowsiness and stomach trouble, and rare liver injuries have been linked to it. Avoid it if you’re pregnant or have a thyroid or autoimmune condition, and ask a pharmacist first if you take any medicine.",
+     "source": {
+      "name": "The review in J. of the Int. Society of Sports Nutrition",
+      "url": "https://doi.org/10.1080/15502783.2026.2756711"
+     }
+    },
+    {
+     "headline": "Caffeine helps the lift but not the recovery",
+     "body": [
+      "A new review gathered 10 small experiments on caffeine around exercise. It didn’t bring performance back any faster in the day or two after a brutal session. Taken before evening training, it left some athletes feeling they’d slept worse, though the one test that used a sleep tracker saw no difference.",
+      "During the workout is another matter. In a separate trial this month, 13 trained men moved heavy bench presses 9 to 13% faster an hour after taking it. For a 180-pound person, their dose works out to about 245 mg, or two to three cups of coffee."
+     ],
+     "solid": "Only 115 people across the 10 experiments, mostly young men. If you have a heart condition or high blood pressure, check with your doctor before taking doses like that.",
+     "source": {
+      "name": "The review in Frontiers in Physiology",
+      "url": "https://doi.org/10.3389/fphys.2026.1960273"
+     }
+    }
+   ]
+  },
+  {
+   "topic": "games",
+   "title": "Games",
+   "art": "gamepad",
+   "stories": [
+    {
+     "headline": "Deadlock’s presents close January 12",
+     "body": [
+      "The Broker has left the building. For three days before Christmas, Deadlock’s shopkeeper handed out 67 holiday items for free, even in ranked matches, and players took at least 32.6 million of them.",
+      "He opened every seven minutes with a choice of three gifts. One stopped everyone from dealing damage for five seconds and turned their shots into snowballs. Another marked three quarters of the map and killed anyone still standing there when the timer ran out. Valve switched him off on Christmas Day. It had floated an encore weekend if demand stayed high, but none had appeared by December 28.",
+      "You can still earn presents. They take 5, 15 and 35 wins, counted from December 10, and the event ends January 12 at 5 PM Eastern. A Street Brawl win counts as half. Starting from zero today, getting all three takes about three wins a day.",
+      "The game files also list New Year’s fireworks for midnight Eastern tonight. Valve hasn’t announced them, so call that a maybe."
+     ],
+     "source": {
+      "name": "SteamDB.com’s Deadlock page",
+      "url": "https://steamdb.com/en/deadlock/winter-event-2026"
+     }
+    },
+    {
+     "headline": "Six cheap roguelikes before the sale ends Monday",
+     "body": [
+      "Steam’s Winter Sale runs through January 4. These are the U.S. prices, and the first two are card games.",
+      "<strong>Slay the Spire</strong>, $6.24<br><strong>Inscryption</strong>, $4.99<br><strong>Hades</strong>, $6.24<br><strong>Against the Storm</strong>, $2.99<br><strong>Dome Keeper</strong>, $1.79<br><strong>Crypt of the NecroDancer</strong>, $1.49",
+      "The last three are 90% off. Against the Storm is the surprise of the bunch, a city builder that plays in runs like a roguelike."
+     ],
+     "source": {
+      "name": "GG.deals",
+      "url": "https://gg.deals/wallet-friendly/steam-winter-sale-2026-30-fantastic-roguelikes-under-10"
+     }
+    },
+    {
+     "headline": "Four more roguelikes to watch in January",
+     "body": [
+      "<strong>Armatus</strong>, January 7: a third-person shooter set in a Paris overrun by demons.",
+      "<strong>High Roller Penny</strong>, January 11 or 12, depending on the store page: pachinko as a roguelike.",
+      "<strong>HELLCARD II</strong>, January 21: a deckbuilder for one to four players, where it matters which spot each monster is standing in. Free demo on Steam now.",
+      "<strong>Talaka</strong>, January 21: a watercolor roguelite built on Afro-Brazilian folklore."
+     ],
+     "source": {
+      "name": "Pixel Herald",
+      "url": "https://pixelherald.com/every-game-releasing-in-january-2027-the-complete-list/"
+     }
+    },
+    {
+     "headline": "The games that made the most money on Steam this year",
+     "body": [
+      "Valve named its 12 top earners of 2026 without ranking them. Five came out this year: Crimson Desert, Forza Horizon 6, Resident Evil Requiem, Subnautica 2 and Wardogs.",
+      "Six are free to play: Apex Legends, Counter-Strike 2, Dota 2, Marvel Rivals, PUBG and Warframe. Call of Duty rounds out the list.",
+      "Slay the Spire 2 missed that group but made the top tier of new releases. A separate chart counts how many different people played, and two old favorites, Stardew Valley and Terraria, are still in its top group. The money list stops at December 1, with final numbers due tomorrow."
+     ],
+     "source": {
+      "name": "Geek Vibes Nation",
+      "url": "https://geekvibesnation.com/steam-best-selling-most-played-games-2026"
+     }
+    }
+   ]
+  },
+  {
+   "topic": "tech",
+   "title": "Technology",
+   "art": "rocket",
+   "stories": [
+    {
+     "headline": "NASA’s next Artemis rocket is out for a leak test",
+     "body": [
+      "NASA rolled the core of the Artemis III rocket to its Florida launch pad on Monday. The trip took about 10 hours. The core is 212 feet tall, and the top of the rocket was left off on purpose.",
+      "Both earlier Artemis rockets leaked hydrogen at the same spot, where the ground pipes meet the base. That joint has been redesigned. Crews will load about 733,000 gallons of supercold hydrogen and oxygen, count down as if for a launch, and stop about 30 seconds before the engines would light. One report says January 6, while NASA only says the coming days.",
+      "The mission changed too. Four astronauts will spend about two weeks circling Earth and practicing docking with moon landers from SpaceX and Blue Origin. The landing itself waits for a later flight. Launch is planned for 2027."
+     ],
+     "source": {
+      "name": "Nature World News",
+      "url": "https://www.natureworldnews.com/articles/74751/20261229/artemis-iii-rocket-core-reaches-launch-pad-39b-test-nasas-hydrogen-leak-fix.htm"
+     }
+    },
+    {
+     "headline": "Google’s $400 glasses are good and unfinished",
+     "body": [
+      "Google’s new smart glasses went on sale this month at $399 from Warby Parker and $449 from Gentle Monster. They take photos and video, play music and let you talk to Gemini.",
+      "A reviewer at Android Authority got through a heavy 10-hour day with about 40% of the battery left, and found Gemini much smarter than the assistant in Meta’s glasses.",
+      "The gaps are real. Live translation only works one way until 2027, there’s no audio recording, and Gemini can’t even tell you the time without a connection. They work with iPhones, Pixels and some Galaxy phones. His advice is that early adopters will be happy and everyone else should wait for the second version."
+     ],
+     "source": {
+      "name": "Android Authority",
+      "url": "https://www.androidauthority.com/google-intelligent-eyewear-review-3744660/"
+     }
+    },
+    {
+     "headline": "The year’s big gadget show opens Wednesday",
+     "body": [
+      "CES runs January 6 to 9 in Las Vegas. Some of what’s coming is already public: a power bank with a tiny fan that cools your phone while it charges, a Samsung soundbar with speakers just for footsteps and impacts, and a Samsung fridge that recognizes food.",
+      "The strangest is an LG screen that gives humanoid robots a face, with eyes that follow you.",
+      "Few of these have prices yet, and plenty of what gets shown at CES never reaches a store. Enjoy the show and keep your wallet closed."
+     ],
+     "source": {
+      "name": "The Gadgeteer",
+      "url": "https://the-gadgeteer.com/2026/12/22/ces-2027-gadgets-to-watch/"
+     }
+    }
+   ]
+  },
+  {
+   "topic": "animals",
+   "title": "Animals",
+   "art": "toucan",
+   "stories": [
+    {
+     "headline": "Rainforest vultures eat opossums, jaguars and whales",
+     "body": [
+      "Scientists swabbed both ends of 45 wild vultures in Costa Rica and Peru and read the DNA left behind. They found 86 species. The menu ran from tiny mouse opossums to jaguars, tapirs, boa constrictors and sperm whales. The whales almost certainly washed up dead on Costa Rica’s Pacific beaches.",
+      "Every king vulture they tested in Costa Rica carried cattle DNA, and so did 80% of those in Peru, even with miles of protected forest around them. That makes the birds a free cleanup crew for dead livestock.",
+      "One caution: vultures crowd around the same carcass, so some of the DNA may have rubbed off a neighbor."
+     ],
+     "source": {
+      "name": "The study in Biology Letters",
+      "url": "https://doi.org/10.1098/rsbl.2026.0523"
+     }
+    },
+    {
+     "headline": "Dolphins and parrots have a happy noise",
+     "body": [
+      "Many animals make special sounds when they play. A team listened to three species to find out whether those sounds mean “I’m playing” or something closer to “I’m happy.”",
+      "Kea, the clever mountain parrots of New Zealand, warbled about four times more often when the sun was out, playing or not. Dolphins sped up their buzzing clicks most during play, and used a slower version for other good moments like swimming in sync and being touched gently by a fin.",
+      "Chimps were stricter. They laughed only while playing. So a kea’s warble may tell you about its mood, while a chimp’s laugh tells you there’s a game on."
+     ],
+     "source": {
+      "name": "Popular Science",
+      "url": "https://www.popsci.com/environment/dolphins-chimps-kea-parrots-play-happy-sound/"
+     }
+    },
+    {
+     "headline": "Forests with elephants hold about 27% more carbon",
+     "body": [
+      "Researchers compared six protected forests in the Congo Basin using laser measurements taken from space. Where elephants are common, the treetops averaged 116 feet high. Where they’re mostly gone, it was 94 feet.",
+      "Elephants eat fruit, walk a long way and drop the seeds, and that helps the tall, dense trees that store the most carbon. In a computer model, a forest that lost its elephants gave up about 24% of its carbon over the next few centuries, and needed roughly 200 years to recover once they came back.",
+      "Six parks is a small sample, and they differ in other ways too, so the link looks promising but isn’t settled."
+     ],
+     "source": {
+      "name": "Earth.com",
+      "url": "https://earth.com/animals/congo-basin-rainforests-that-still-have-elephants-store-more-carbon-than-those-that-lost-most-of-theirs"
+     }
+    }
+   ]
+  },
+  {
+   "topic": "wildcards",
+   "title": "Wildcards",
+   "art": "book",
+   "stories": [
+    {
+     "headline": "Dracula and Frankenstein go free at midnight",
+     "body": [
+      "U.S. copyright runs out tonight on works first published in 1931. That covers Bela Lugosi’s Dracula, Boris Karloff’s Frankenstein, Chaplin’s City Lights and the Marx Brothers’ Monkey Business. The books include Pearl Buck’s The Good Earth, Virginia Woolf’s The Waves and the original text of The Joy of Cooking. As Time Goes By and Minnie the Moocher are among the songs.",
+      "From tomorrow, anyone in the U.S. can copy, show, remix or sell those without asking.",
+      "The fine print matters if you want to make something. Only the 1931 versions are free. The first film of The Maltese Falcon opens up, but the famous Bogart one from 1941 doesn’t. Anything a sequel added, like the look of Frankenstein’s bride, stays locked for years. Trademarks don’t expire along with copyright, and other countries keep their own calendars.",
+      "Recordings run on a separate clock. Tomorrow it reaches 1926, which brings in Louis Armstrong’s Heebie Jeebies."
+     ],
+     "source": {
+      "name": "Copyright Lately",
+      "url": "https://copyrightlately.com/public-domain-2027/"
+     }
+    },
+    {
+     "headline": "Utah has a new armored dinosaur",
+     "body": [
+      "<em>Crosspelta deblieuxi</em> lived about 142 million years ago. Its describers call it the oldest clearly identifiable armored dinosaur from North America’s Cretaceous period. The bones come from at least three animals, probably one adult and two youngsters.",
+      "Its back carried rows of wide, almost rectangular plates, each with a spike standing up from it. The authors have a fun idea about its later relatives: being wide and spiky made them hard to flip over, and the tall spines kept raptors from climbing on. They say that still needs testing."
+     ],
+     "source": {
+      "name": "Sci.News",
+      "url": "https://www.sci.news/paleontology/crosspelta-deblieuxi-15296.html"
+     }
+    }
+   ]
+  }
+ ],
+ "lessons": [
+  {
+   "topic": "using_ai",
+   "title": "Using AI",
+   "art": "bubble",
+   "headline": "Make the AI interview you first",
+   "body": [
+    "Give an AI a short request and it fills the gaps with guesses. The guesses are average, so the answer is too. One extra line fixes that: tell it to ask you questions before it writes anything. This works best when the answer depends on you, like a training plan, a trip, a budget or a hard email.",
+    {
+     "steps": [
+      "Say what you want and what “done” looks like.",
+      "Ask for one question at a time, so each one can build on your last answer.",
+      "Set a limit, or it may keep going.",
+      "Have it list its guesses at the end, so you can fix the wrong ones."
+     ]
+    },
+    "Tonight’s a good night to try it on one goal for 2027:",
+    {
+     "box": "I want a simple plan to reach this goal: [your goal] by [date]. Before you write anything, ask me up to 6 questions, one at a time, about whatever would change the plan the most. Then give me the plan on one page, and list any guesses you had to make."
+    }
+   ]
+  },
+  {
+   "topic": "portuguese",
+   "title": "Portuguese",
+   "art": "toucan",
+   "headline": "Five phrases for New Year’s Eve",
+   "body": [
+    {
+     "list": [
+      "<strong>Feliz Ano Novo!</strong><br>feh-LEEZ AH-noo NOH-voo<br>Happy New Year!",
+      "<strong>Quanto tempo falta?</strong><br>KWAHN-too TEHM-poo FOW-tah (“fow” rhymes with “cow”)<br>How much time is left?",
+      "<strong>Estou com sono.</strong><br>ees-TOH kohng SOH-noo<br>I’m sleepy.",
+      "<strong>Estou com sede.</strong><br>ees-TOH kohng SEH-jee<br>I’m thirsty. (You’ve seen this one before.)",
+      "<strong>O urubu-rei come de tudo.</strong><br>oo oo-roo-BOO-hay KOH-mee jee TOO-doo<br>The king vulture eats everything."
+     ]
+    },
+    "One pattern to steal: <em>estou com</em> means “I’m with.” In Portuguese you’re “with sleep” or “with thirst.” Change the last word and you have a new sentence, like <em>estou com fome</em> (FOH-mee), which means I’m hungry."
+   ]
+  },
+  {
+   "topic": "money",
+   "title": "Money",
+   "art": "coin",
+   "headline": "Why a 50% loss takes a 100% gain to fix",
+   "body": [
+    "Percentages play a trick on you. A loss is measured from the big number you had, and the comeback is measured from the small number you have left.",
+    "Say you have $1,000 and lose half. Now you have $500. Getting back to $1,000 means doubling it.",
+    {
+     "list": [
+      "Down 10%, you need about 11% to get even",
+      "Down 20%, you need 25%",
+      "Down 30%, you need about 43%",
+      "Down 50%, you need 100%"
+     ]
+    },
+    "A real one: the S&amp;P 500, an index of about 500 big U.S. companies, closed at 1,565 in October 2007 and at 677 in March 2009. That’s a drop of about 57%. It needed a gain of about 131% to get even, and it didn’t close above the old high until late March 2013. (That leaves out dividends, which shortened the wait.)",
+    "The lesson is that one huge loss does more damage than a few small ones, which is why careful investors ask how much they could lose before they ask how much they could make. The same math works on anything you count. A shop that loses 20% of its customers needs 25% growth to get back to where it was."
+   ]
+  },
+  {
+   "topic": "skill",
+   "title": "Little skill",
+   "art": "bulb",
+   "headline": "Know the weekday for any date in 2027",
+   "body": [
+    "Here’s the trick. In 2027, all of these dates fall on a Sunday, and they’re easy to remember:",
+    {
+     "list": [
+      "4/4, 6/6, 8/8, 10/10 and 12/12",
+      "5/9, 9/5, 7/11 and 11/7 (think “9 to 5 at the 7-Eleven”)",
+      "January 3, February 28 and March 7"
+     ]
+    },
+    "From there, count by sevens. For Christmas, start at 12/12, a Sunday. Two weeks later is 12/26, also a Sunday, so the 25th is a Saturday. For Halloween, start at 10/10 and add three weeks to land on a Sunday.",
+    "Your turn: what day is the Fourth of July? (7/11 is a Sunday, so one week earlier is a Sunday too.)"
+   ]
+  },
+  {
+   "topic": "fact",
+   "title": "Animal fact",
+   "art": "paw",
+   "headline": "Some swifts fly for 10 months without landing",
+   "body": [
+    "Swedish scientists put tiny recorders on common swifts, small dark birds that nest in Europe and spend the winter in Africa. Some of them never touched down once between one nesting season and the next. They catch insects in the air, and they may nap during long glides."
+   ]
+  }
+ ],
+ "full_reads": [
+  {
+   "url": "https://www.birdwatchingdaily.com/news/science/rainforest-vultures-dna-diet-study/",
+   "title": "DNA swabs suggest rainforest vultures feed on everything from opossums to whales"
+  },
+  {
+   "url": "https://www.popsci.com/environment/dolphins-chimps-kea-parrots-play-happy-sound/",
+   "title": "Dolphins, chimps, and kea parrots all have playtime calls"
+  },
+  {
+   "url": "https://www.natureworldnews.com/articles/74751/20261229/artemis-iii-rocket-core-reaches-launch-pad-39b-test-nasas-hydrogen-leak-fix.htm",
+   "title": "Artemis III Rocket Core Reaches Launch Pad 39B for a Test of NASA's Hydrogen Leak Fix"
+  }
+ ]
+}
